@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Neodarwinismo | A Síntese Evolutiva Moderna</title>
+    <meta name="description" content="Um guia definitivo e profissional sobre Neodarwinismo, a Síntese Evolutiva Moderna, suas evidências, história, aplicações e os mal-entendidos mais comuns.">
+    <meta name="keywords" content="Neodarwinismo, Evolução, Darwin, Mendel, Genética, Síntese Moderna, CRISPR, Evo-Devo, Seleção Natural, Genética de Populações, Teoria da Evolução">
+    <meta name="author" content="Parceiro de Programação">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* Estilização Geral e Variáveis */
+        :root {
+            --primary: #7CFFCB; --secondary: #3867d6; --accent: #f72585; --dark: #05141f;
+            --darker: #020a0f; --light: #f8f9fa; --card-bg: rgba(5, 20, 31, 0.75); --glow: 0 0 15px var(--primary);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Arial', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--darker); color: var(--light); overflow-x: hidden; line-height: 1.6; }
+
+        /* Scrollbar Fluida */
+        body::-webkit-scrollbar { width: 10px; }
+        body::-webkit-scrollbar-track { background: var(--darker); }
+        body::-webkit-scrollbar-thumb { background-color: var(--primary); border-radius: 20px; border: 2px solid var(--darker); }
+        body::-webkit-scrollbar-thumb:hover { background-color: var(--secondary); }
+
+        main { display: block; }
+        
+        /* Fundo Animado */
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.6; }
+        
+        /* Header e Navegação */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 1.2rem 1.5rem; display: flex;
+            justify-content: space-between; align-items: center; z-index: 1000;
+            background: rgba(2, 10, 15, 0.8); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(124, 255, 203, 0.2); 
+        }
+        .logo {
+            font-size: 1.6rem; font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { font-size: 1.8rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; }
+        .nav-links a {
+            color: var(--light); text-decoration: none; font-weight: 500; font-size: 0.9rem;
+            padding: 0.4rem 0.8rem; border-radius: 30px; transition: all 0.3s ease-out;
+            position: relative; overflow: hidden;
+        }
+        .nav-links a::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(124, 255, 203, 0.2), transparent);
+            transition: left 0.5s ease-out;
+        }
+        .nav-links a:hover::before { left: 100%; }
+        .nav-links a:hover { color: var(--primary); box-shadow: var(--glow); }
+        .nav-links a.active { background: rgba(124, 255, 203, 0.1); color: var(--primary); box-shadow: var(--glow); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; background: none; border: none; color: var(--light); }
+        
+        /* Seção Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 2rem; position: relative; }
+        .hero-content { max-width: 900px; z-index: 2; }
+        .hero h1 {
+            font-size: 4rem; margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            text-shadow: 0 0 20px rgba(124, 255, 203, 0.5); 
+            animation: glow 2s infinite alternate, float 6s ease-in-out infinite;
+        }
+        @keyframes glow { from { text-shadow: 0 0 10px rgba(124, 255, 203, 0.5); } to { text-shadow: 0 0 20px rgba(124, 255, 203, 0.8), 0 0 30px rgba(124, 255, 203, 0.6); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero p { font-size: 1.3rem; margin-bottom: 2rem; color: #ccc; animation: fadeInUp 1s ease-out; }
+        
+        /* Botões */
+        .btn {
+            display: inline-block; padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--darker); text-decoration: none; border-radius: 30px;
+            font-weight: 600; transition: all 0.3s ease-out;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); position: relative;
+            overflow: hidden; border: none; cursor: pointer;
+        }
+        .btn-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 10px rgba(124, 255, 203, 0.3); } 50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(124, 255, 203, 0.7); } 100% { transform: scale(1); box-shadow: 0 0 10px rgba(124, 255, 203, 0.3); } }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(124, 255, 203, 0.4); }
+        .btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease-out;
+        }
+        .btn:hover::after { left: 100%; }
+
+        /* Indicador de Scroll */
+        .scroll-down { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--primary); font-size: 2.5rem; opacity: 0.7; animation: bounce 2s infinite; z-index: 3; }
+        .scroll-down a { color: var(--primary); text-decoration: none; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-20px); } 60% { transform: translateX(-50%) translateY(-10px); } }
+        
+        /* Seções (Padrão) */
+        section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; position: relative; }
+        .section-title { text-align: center; margin-bottom: 4rem; position: relative; }
+        .section-title h2 { font-size: 2.5rem; display: inline-block; padding-bottom: 10px; border-bottom: 2px solid var(--primary); margin-bottom: 1rem; }
+        .section-title p { color: #aaa; max-width: 600px; margin: 0 auto; }
+        
+        /* Cards Interativos */
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: var(--card-bg); border-radius: 15px; overflow: hidden;
+            transition: all 0.4s ease-out; border: 1px solid rgba(124, 255, 203, 0.1);
+            position: relative; cursor: pointer; transform-style: preserve-3d; perspective: 1000px;
+        }
+        .card:focus, .timeline-content:focus { outline: none; box-shadow: 0 0 0 3px var(--dark), 0 0 0 5px var(--primary); }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(124, 255, 203, 0.1), transparent);
+            opacity: 0; transition: opacity 0.4s ease-out;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover { transform: translateY(-10px) rotateX(5deg); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), var(--glow); }
+        .card-icon {
+            height: 150px; display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; background: rgba(0, 0, 0, 0.3); color: var(--primary);
+            transition: all 0.4s ease-out;
+        }
+        .card:hover .card-icon { transform: scale(1.1); background: rgba(124, 255, 203, 0.1); }
+        .card-content { padding: 1.5rem; }
+        .card h3 { margin-bottom: 1rem; color: var(--primary); }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: center;
+            z-index: 2000; opacity: 0; visibility: hidden;
+            transition: all 0.4s ease-out; backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: var(--card-bg); border-radius: 15px; width: 90%; max-width: 700px;
+            max-height: 80vh; overflow-y: auto; padding: 2rem; position: relative;
+            transform: scale(0.8) translateY(50px); opacity: 0; transition: all 0.4s ease-out;
+            border: 1px solid rgba(124, 255, 203, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), var(--glow);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
+        .close-modal {
+            position: absolute; top: 15px; right: 15px; background: none; border: none;
+            color: var(--primary); font-size: 1.5rem; cursor: pointer; transition: all 0.3s ease-out;
+            width: 40px; height: 40px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .close-modal:hover { background: rgba(244, 67, 54, 0.2); color: #f44336; transform: rotate(90deg); }
+        .modal-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(124, 255, 203, 0.2); }
+        .modal-header h2 { color: var(--primary); font-size: 2rem; }
+        .modal-body { line-height: 1.7; }
+        .modal-body p { margin-bottom: 1rem; }
+        .modal-body ul { margin-left: 1.5rem; margin-bottom: 1.5rem; }
+        .modal-body li { margin-bottom: 0.5rem; }
+        /* Estilo para Imagens/Memes dentro do Modal */
+        .modal-body img {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 1.5rem auto;
+            border-radius: 10px;
+            border: 1px solid rgba(124, 255, 203, 0.1);
+        }
+        .modal-content::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .modal-content::-webkit-scrollbar-thumb { background-color: var(--primary); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+        
+        /* Abas Interativas */
+        .tabs-container { background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid rgba(124, 255, 203, 0.1); }
+        .tabs-header { display: flex; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(124, 255, 203, 0.1); }
+        .tab-btn { flex: 1; padding: 1.2rem; background: none; border: none; color: var(--light); font-size: 1rem; cursor: pointer; transition: all 0.3s ease-out; position: relative; overflow: hidden; }
+        .tab-btn::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--primary); transition: width 0.3s ease-out; }
+        .tab-btn.active { color: var(--primary); background: rgba(124, 255, 203, 0.05); }
+        .tab-btn.active::after { width: 100%; }
+        .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.05); }
+        .tab-content { display: none; padding: 2rem; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-content.active { display: block; }
+        .tab-content img { width: 100%; max-width: 500px; display: block; margin: 1.5rem auto; border-radius: 10px; }
+        
+        /* Timeline Animada */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: linear-gradient(to bottom, var(--primary), var(--secondary)); transform: translateX(-50%); }
+        .timeline-item { margin-bottom: 3rem; position: relative; width: 50%; padding: 0 2rem; }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        .timeline-content { background: var(--card-bg); padding: 1.5rem; border-radius: 10px; border: 1px solid rgba(124, 255, 203, 0.1); position: relative; transition: all 0.3s ease-out; cursor: pointer; }
+        .timeline-content:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), var(--glow); }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; top: 20px; z-index: 1; box-shadow: var(--glow); }
+        .timeline-item:nth-child(odd)::after { right: -10px; }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        
+        /* Animação da Timeline (Slide-in) */
+        section#historia .timeline-item.fade-in { transition: all 0.8s ease-out; opacity: 0; transform: translateY(0); }
+        section#historia .timeline-item.fade-in:nth-child(odd) { transform: translateX(-100px); }
+        section#historia .timeline-item.fade-in:nth-child(even) { transform: translateX(100px); }
+        section#historia .timeline-item.fade-in.visible { opacity: 1; transform: translateX(0); }
+
+        /* Glossário */
+        #glossary-search {
+            width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 10px;
+            border: 1px solid rgba(124, 255, 203, 0.2); background: var(--card-bg);
+            color: var(--light); margin-bottom: 2rem; transition: all 0.3s ease-out;
+        }
+        #glossary-search:focus { outline: none; box-shadow: var(--glow); border-color: var(--primary); }
+        #glossary-list { list-style: none; padding: 0; max-height: 500px; overflow-y: auto; }
+        #glossary-list li { padding: 1rem; background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(124, 255, 203, 0.1); border-radius: 5px; margin-bottom: 0.5rem; transition: background 0.3s ease-out; }
+        #glossary-list li:hover { background: rgba(124, 255, 203, 0.05); }
+        #glossary-list li strong { color: var(--primary); font-size: 1.1rem; }
+        .highlight { background-color: var(--primary); color: var(--darker); font-weight: bold; border-radius: 3px; }
+        #glossary-list::-webkit-scrollbar { width: 8px; }
+        #glossary-list::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        #glossary-list::-webkit-scrollbar-thumb { background-color: var(--secondary); border-radius: 10px; }
+
+        /* Quiz */
+        .quiz-container { background: var(--card-bg); border-radius: 15px; padding: 2.5rem; border: 1px solid rgba(124, 255, 203, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        #quiz-start-screen, #quiz-results-screen { text-align: center; }
+        #quiz-start-screen h3, #quiz-results-screen h3 { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+        #quiz-start-screen p, #quiz-results-screen p { font-size: 1.2rem; margin-bottom: 2rem; }
+        #quiz-game-screen { display: none; }
+        .quiz-question { margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+        .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .quiz-option { padding: 1rem; background: rgba(0, 0, 0, 0.3); border-radius: 8px; cursor: pointer; transition: all 0.3s ease-out; border: 1px solid transparent; font-size: 1rem; }
+        .quiz-option:hover { background: rgba(124, 255, 203, 0.1); border-color: var(--primary); }
+        .quiz-option.selected { background: rgba(124, 255, 203, 0.2); border-color: var(--primary); box-shadow: var(--glow); }
+        .quiz-option.correct { background: rgba(46, 204, 113, 0.3); border-color: #2ecc71; color: #2ecc71; }
+        .quiz-option.incorrect { background: rgba(231, 76, 60, 0.3); border-color: #e74c3c; color: #e74c3c; }
+        .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+        #quiz-feedback { display: none; margin-top: 1.5rem; padding: 1rem; border-radius: 8px; text-align: center; font-weight: bold; }
+        #quiz-feedback.correct { display: block; background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; }
+        #quiz-feedback.incorrect { display: block; background: rgba(231, 76, 60, 0.1); border: 1px solid #e74c3c; color: #e74c3c; }
+        #quiz-next-btn, #quiz-start-btn, #quiz-restart-btn { margin-top: 1rem; display: none; }
+        /* Imagem do Meme no Quiz */
+        #quiz-meme-img {
+            width: 90%;
+            max-width: 500px;
+            display: block;
+            margin: 1.5rem auto;
+            border-radius: 10px;
+            border: 1px solid rgba(124, 255, 203, 0.1);
+        }
+        
+        /* Seção de Fontes */
+        #fontes .sources-list { background: var(--card-bg); border: 1px solid rgba(124, 255, 203, 0.1); border-radius: 15px; padding: 2rem; max-width: 900px; margin: 0 auto; }
+        #fontes .sources-list ul { list-style: none; padding-left: 0; }
+        #fontes .sources-list li { margin-bottom: 1rem; padding-left: 1.5rem; position: relative; color: #ccc; }
+        #fontes .sources-list li::before { content: '\f192'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary); position: absolute; left: 0; top: 5px; }
+        #fontes .sources-list h3 { color: var(--primary); margin-bottom: 1rem; border-bottom: 1px solid rgba(124, 255, 203, 0.2); padding-bottom: 0.5rem; }
+        #fontes .sources-list a { color: var(--light); text-decoration: none; border-bottom: 1px dashed var(--secondary); transition: all 0.3s ease-out; }
+        #fontes .sources-list a:hover { color: var(--primary); border-bottom-style: solid; }
+
+        /* Footer (Rodapé) */
+        footer { background: rgba(2, 10, 15, 0.9); padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(124, 255, 203, 0.1); }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left; }
+        .footer-section h3 { margin-bottom: 1rem; color: var(--primary); }
+        .footer-section p { color: #aaa; }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 0.5rem; }
+        .footer-section a { color: #ccc; text-decoration: none; transition: color 0.3s ease-out; }
+        .footer-section a:hover { color: var(--primary); text-decoration: underline; }
+        .social-links { display: flex; justify-content: flex-start; gap: 1rem; margin-top: 1rem; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(124, 255, 203, 0.1); color: var(--primary); text-decoration: none; transition: all 0.3s ease-out; }
+        .social-links a:hover { background: var(--primary); color: var(--dark); transform: translateY(-3px); box-shadow: var(--glow); }
+        .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #aaa; }
+        
+        /* Placeholders (Usado apenas se você não colocar a imagem) */
+        .img-placeholder { width: 90%; height: 200px; background-color: var(--dark); border: 2px dashed var(--primary); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 1.5rem auto; text-align: center; padding: 1rem; color: var(--primary); opacity: 0.7; font-size: 0.9rem; }
+        .img-placeholder i { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+        
+        /* Responsividade */
+        @media (max-width: 968px) {
+            .nav-links { gap: 0.5rem; }
+            .nav-links a { padding: 0.5rem; font-size: 0.9rem; }
+            .hero h1 { font-size: 3rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .timeline::before { left: 30px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after, .timeline-item:nth-child(odd)::after, .timeline-item:nth-child(even)::after { left: 20px; }
+            section#historia .timeline-item.fade-in:nth-child(odd),
+            section#historia .timeline-item.fade-in:nth-child(even) { transform: translateX(-100px); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(2, 10, 15, 0.95); flex-direction: column; padding: 1rem; border-top: 1px solid rgba(124, 255, 203, 0.1); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .tabs-header { flex-direction: column; }
+            .footer-content { text-align: center; }
+            .social-links { justify-content: center; }
+        }
+        
+        /* Animações de Scroll (Padrão) */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+    </style>
+</head>
+<body>
+    
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal" aria-label="Fechar modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 id="modal-title">Título</h2>
+            </div>
+            <div class="modal-body" id="modal-body">
+                </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="logo">
+            <i class="fas fa-dna"></i>
+            <span>Neodarwinismo</span>
+        </div>
+        <nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#conceitos">Conceitos</a></li>
+                <li><a href="#mecanismos">Mecanismos</a></li>
+                <li><a href="#historia">História</a></li>
+                <li><a href="#evidencias">Evidências</a></li>
+                <li><a href="#aplicacoes">Aplicações</a></li>
+                <li><a href="#desafios">Desafios</a></li>
+                <li><a href="#glossario">Glossário</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#fontes">Fontes</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu de navegação">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Neodarwinismo</h1>
+                <p>A Síntese Evolutiva Moderna - Onde a Genética encontra a Seleção Natural</p>
+                <p>Explore os mecanismos que moldam a diversidade da vida em nosso planeta</p>
+                <a href="#conceitos" class="btn btn-pulse">Explorar Agora</a>
+            </div>
+            <div class="scroll-down">
+                <a href="#conceitos" aria-label="Rolar para próxima seção">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <section id="conceitos" class="concepts">
+            <div class="section-title">
+                <h2>Conceitos Fundamentais</h2>
+                <p>Os pilares que sustentam a teoria neodarwinista da evolução</p>
+            </div>
+            <div class="cards-container">
+                <article class="card fade-in" data-modal="selecao-natural">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="card-content">
+                        <h3>Seleção Natural</h3>
+                        <p>Organismos mais adaptados ao ambiente sobrevivem e deixam mais descendentes.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="genetica-populacoes">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="card-content">
+                        <h3>Genética de Populações</h3>
+                        <p>Estudo da frequência e distribuição de alelos em populações para entender a evolução.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="mutacao-recombinacao">
+                    <div class="card-icon"><i class="fas fa-random"></i></div>
+                    <div class="card-content">
+                        <h3>Mutação e Variação</h3>
+                        <p>As fontes primárias de variação genética, a "matéria-prima" da evolução.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="fluxo-genico-deriva">
+                    <div class="card-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                    <div class="card-content">
+                        <h3>Fluxo Gênico e Deriva</h3>
+                        <p>Mecanismos não-adaptativos que alteram a frequência dos genes (migração e acaso).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="mecanismos">
+            <div class="section-title">
+                <h2>Mecanismos em Detalhe</h2>
+                <p>Como a variação genética é alterada nas populações</p>
+            </div>
+            <div class="tabs-container fade-in">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="tab1">Mecanismos Chave</button>
+                    <button class="tab-btn" data-tab="tab2">Variação Genética</button>
+                    <button class="tab-btn" data-tab="tab3">Tipos de Seleção</button>
+                    <button class="tab-btn" data-tab="tab4">Especiação</button>
+                </div>
+                <div class="tabs-content">
+                    <div class="tab-content active" id="tab1">
+                        <h3>Mecanismos Evolutivos</h3>
+                        <p>A evolução é a mudança nas frequências alélicas de uma população. Isso ocorre por 4 mecanismos:</p>
+                        <ul>
+                            <li><strong>Seleção Natural:</strong> O único mecanismo adaptativo.</li>
+                            <li><strong>Deriva Genética:</strong> Mudanças aleatórias (acaso).</li>
+                            <li><strong>Fluxo Gênico:</strong> Transferência de genes (migração).</li>
+                            <li><strong>Mutação:</strong> Fonte primária de nova variação.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab2">
+                        <h3>Variação Genética</h3>
+                        <p>A variação é a base sobre a qual a seleção atua.</p>
+                        <ul>
+                            <li><strong>Mutação:</strong> Cria novos alelos.</li>
+                            <li><strong>Recombinação Genética:</strong> "Embaralha" os alelos existentes.</li>
+                            <li><strong>Reprodução Sexuada:</strong> Combina os alelos de dois indivíduos.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab3">
+                        <h3>Tipos de Seleção Natural</h3>
+                        <p>A seleção natural pode atuar sobre um traço fenotípico de diferentes formas:</p>
+                        <ul>
+                            <li><strong>Direcional:</strong> Favorece um extremo do traço.</li>
+                            <li><strong>Estabilizadora:</strong> Favorece fenótipos intermediários.</li>
+                            <li><strong>Disruptiva:</strong> Favorece ambos os extremos.</li>
+                            <li><strong>Sexual:</strong> Baseada no sucesso reprodutivo.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab4">
+                        <h3>Especiação</h3>
+                        <p>Processos que levam à formação de novas espécies (isolamento reprodutivo):</p>
+                        <ul>
+                            <li><strong>Alopátrica:</strong> Isolamento geográfico.</li>
+                            <li><strong>Simpátrica:</strong> Sem isolamento geográfico.</li>
+                        </ul>
+                        <div class="img-placeholder" role="img" aria-label="Espaço reservado para diagrama de especiação">
+                            <i class="fas fa-image"></i>
+                            <span>Espaço para um diagrama<br>(Ex: Diagrama de especiação)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia" class="history">
+            <div class="section-title">
+                <h2>Linha do Tempo Histórica</h2>
+                <p>Os marcos do desenvolvimento da teoria neodarwinista</p>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item fade-in" data-modal="origem-especies">
+                    <div class="timeline-content">
+                        <h3>1859 - Origem das Espécies</h3>
+                        <p>Charles Darwin publica "A Origem das Espécies".</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in" data-modal="redescoberta-mendel">
+                    <div class="timeline-content">
+                        <h3>1900 - Redescoberta de Mendel</h3>
+                        <p>As leis da herança de Gregor Mendel são redescobertas.</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in" data-modal="sintese-moderna">
+                    <div class="timeline-content">
+                        <h3>1930-1940 - Síntese Moderna</h3>
+                        <p>Fisher, Haldane e Wright integram a genética com a seleção natural.</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in" data-modal="estrutura-dna">
+                    <div class="timeline-content">
+                        <h3>1953 - Estrutura do DNA</h3>
+                        <p>Watson e Crick elucidam a estrutura do DNA.</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in" data-modal="evo-devo-timeline">
+                    <div class="timeline-content">
+                        <h3>Anos 1980 - Evo-Devo</h3>
+                        <p>Surge a Biologia Evolutiva do Desenvolvimento (Evo-Devo).</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in" data-modal="crispr-timeline">
+                    <div class="timeline-content">
+                        <h3>Anos 2010 - Era CRISPR</h3>
+                        <p>A edição de genes CRISPR-Cas9 revoluciona a pesquisa evolutiva.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="evidencias" class="evidence">
+            <div class="section-title">
+                <h2>Evidências Científicas</h2>
+                <p>Dados que sustentam a teoria neodarwinista</p>
+            </div>
+            <div class="cards-container">
+                <article class="card fade-in" data-modal="registro-fossil">
+                    <div class="card-icon"><i class="fas fa-fossil"></i></div>
+                    <div class="card-content">
+                        <h3>Registro Fóssil</h3>
+                        <p>Mostra mudanças graduais e formas de transição (ex: <i>Tiktaalik</i>).</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="evidencias-moleculares">
+                    <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="card-content">
+                        <h3>Evidências Moleculares</h3>
+                        <p>A universalidade do código genético (DNA) prova a ancestralidade comum.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="observacoes-diretas">
+                    <div class="card-icon"><i class="fas fa-eye"></i></div>
+                    <div class="card-content">
+                        <h3>Observações Diretas</h3>
+                        <p>Evolução em tempo real (ex: resistência a antibióticos).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <section id="aplicacoes" class="applications">
+            <div class="section-title">
+                <h2>Aplicações Modernas</h2>
+                <p>Como a Síntese Moderna impacta a ciência e a tecnologia hoje</p>
+            </div>
+            <div class="cards-container">
+                <article class="card fade-in" data-modal="evo-devo">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <div class="card-content">
+                        <h3>Evo-Devo</h3>
+                        <p>Estuda como mudanças em genes de desenvolvimento criam novas formas corporais.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="crispr">
+                    <div class="card-icon"><i class="fas fa-cut"></i></div>
+                    <div class="card-content">
+                        <h3>Edição Genética (CRISPR)</h3>
+                        <p>Permite editar genes para testar hipóteses evolutivas.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="medicina-evolutiva">
+                    <div class="card-icon"><i class="fas fa-briefcase-medical"></i></div>
+                    <div class="card-content">
+                        <h3>Medicina Evolutiva</h3>
+                        <p>Aplica princípios evolutivos para entender doenças (ex: febre).</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="desafios" class="misconceptions">
+            <div class="section-title">
+                <h2>Desafios e Mal-entendidos</h2>
+                <p>Abordando as dúvidas e conceitos errôneos mais comuns sobre a evolução</p>
+            </div>
+            <div class="cards-container">
+                <article class="card fade-in" data-modal="teoria">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <div class="card-content">
+                        <h3>"É só uma teoria"</h3>
+                        <p>Entenda a diferença entre "teoria" no senso comum e uma "Teoria Científica".</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="objetivo">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="card-content">
+                        <h3>"A evolução tem um objetivo"</h3>
+                        <p>Explorando por que a evolução é um processo "cego", sem uma meta final.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-modal="elo-perdido">
+                    <div class="card-icon"><i class="fas fa-link-slash"></i></div>
+                    <div class="card-content">
+                        <h3>"O Elo Perdido"</h3>
+                        <p>Por que a evolução não é uma "corrente", mas sim um "arbusto".</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        
+        <section id="glossario" class="glossary">
+            <div class="section-title">
+                <h2>Glossário Interativo</h2>
+                <p>Não se perca nos termos técnicos. Filtre e encontre o que procura.</p>
+            </div>
+            <input type="search" id="glossary-search" placeholder="Buscar termo (ex: Alelo, Fenótipo, Deriva...)">
+            <ul id="glossary-list">
+                <li><strong>Alelo:</strong> Uma das diferentes versões de um mesmo gene.</li>
+                <li><strong>Adaptação:</strong> Característica que aumenta a aptidão de um organismo.</li>
+                <li><strong>Aptidão (Fitness):</strong> A medida do sucesso reprodutivo.</li>
+                <li><strong>CRISPR-Cas9:</strong> Uma ferramenta de edição de genes ("tesoura molecular").</li>
+                <li><strong>Deriva Genética:</strong> Mudança aleatória nas frequências alélicas (acaso).</li>
+                <li><strong>Efeito Fundador:</strong> Deriva genética quando uma nova população é estabelecida por poucos indivíduos.</li>
+                <li><strong>Efeito Gargalo:</strong> Deriva genética quando uma população é drasticamente reduzida.</li>
+                <li><strong>Especiação:</strong> Processo de formação de novas espécies.</li>
+                <li><strong>Evo-Devo:</strong> Biologia Evolutiva do Desenvolvimento; estuda genes de desenvolvimento e evolução da forma.</li>
+                <li><strong>Fenótipo:</strong> As características observáveis de um organismo.</li>
+                <li><strong>Fluxo Gênico (Migração):</strong> A transferência de alelos entre populações.</li>
+                <li><strong>Genótipo:</strong> A constituição genética de um organismo.</li>
+                <li><strong>Genes Hox:</strong> Genes "mestre" que controlam o plano corporal.</li>
+                <li><strong>Medicina Evolutiva:</strong> Aplicação de princípios evolutivos para entender a saúde e a doença.</li>
+                <li><strong>Mutação:</strong> Mudança aleatória no DNA; fonte primária de variação.</li>
+                <li><strong>Polimorfismo:</strong> A coexistência de dois ou mais alelos em uma população.</li>
+                <li><strong>Seleção Natural:</strong> Sobrevivência e reprodução diferencial dos mais aptos.</li>
+                <li><strong>Teleologia:</strong> A ideia (incorreta) de que a evolução tem um propósito ou objetivo final.</li>
+            </ul>
+        </section>
+
+        <section id="quiz">
+            <div class="section-title">
+                <h2>Teste seu Conhecimento</h2>
+                <p>Um quiz rápido para ver o que você aprendeu sobre Neodarwinismo</p>
+            </div>
+            <div class="quiz-container fade-in">
+                <div id="quiz-start-screen">
+                    <h3>Quiz: Síntese Moderna</h3>
+                    <p>Pronto para testar seus conhecimentos sobre a evolução?</p>
+                    <button class="btn btn-pulse" id="quiz-start-btn" style="display: inline-block;">Começar!</button>
+                </div>
+                <div id="quiz-game-screen">
+                    <div class="quiz-question" id="quiz-question">Carregando pergunta...</div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div id="quiz-feedback"></div>
+                    <button class="btn" id="quiz-next-btn">Próxima Pergunta</button>
+                </div>
+                <div id="quiz-results-screen" style="display: none;">
+                    <h3>Quiz Completo!</h3>
+                    <p id="quiz-score">Você acertou X de Y perguntas.</p>
+                    <p id="quiz-final-message">Ótimo trabalho!</p>
+                    
+                    <img src="https://via.placeholder.com/600x300/05141f/7CFFCB?text=Aguardando+Resultado..." 
+                         alt="Meme de resultado do Quiz" 
+                         id="quiz-meme-img" 
+                         style="width: 90%; max-width: 500px; border-radius: 10px; margin-top: 1.5rem; display: none;">
+
+                    <button class="btn" id="quiz-restart-btn" style="display: inline-block;">Jogar Novamente</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="fontes" class="sources">
+            <div class="section-title">
+                <h2>Fontes e Referências</h2>
+                <p>Este site é um projeto educacional. Para aprofundamento, recomendamos as seguintes fontes.</p>
+            </div>
+            <div class="sources-list fade-in">
+                <h3>Livros Fundamentais</h3>
+                <ul>
+                    <li><strong>"A Origem das Espécies"</strong> (Charles Darwin)</li>
+                    <li><strong>"O Gene Egoísta"</strong> (Richard Dawkins)</li>
+                    <li><strong>"Evolução"</strong> (Mark Ridley)</li>
+                    <li><strong>"O Maior Espetáculo da Terra"</strong> (Richard Dawkins)</li>
+                    <li><strong>"Formas Infinitas de Grande Beleza"</strong> (Sean B. Carroll)</li>
+                </ul>
+                <h3>Recursos Online</h3>
+                <ul>
+                    <li><strong>Berkeley Evolution:</strong> <a href="https://evolution.berkeley.edu/" target="_blank" rel="noopener noreferrer">evolution.berkeley.edu</a></li>
+                    <li><strong>Khan Academy (Biologia):</strong> <a href="https://pt.khanacademy.org/science/biology" target="_blank" rel="noopener noreferrer">pt.khanacademy.org/science/biology</a></li>
+                    <li><strong>TalkOrigins Archive:</strong> <a href="http://www.talkorigins.org/" target="_blank" rel="noopener noreferrer">www.talkorigins.org</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Neodarwinismo</h3>
+                <p>Explorando a síntese moderna da evolução, combinando a genialidade de Darwin com o poder da genética.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegação Rápida</h3>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#conceitos">Conceitos</a></li>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#aplicacoes">Aplicações</a></li>
+                    <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#glossario">Glossário</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                    <li><a href="#fontes">Fontes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Conecte-se</h3>
+                <p>Siga-nos nas redes sociais:</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Neodarwinismo | Todos os direitos reservados.
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // =================================
+            // 1. ANIMAÇÃO DE FUNDO (THREE.JS)
+            // =================================
+            (function initThreeJS() {
+                try {
+                    // ... (código do Three.js, sem alterações)
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    const particlesGeometry = new THREE.BufferGeometry;
+                    const particlesCnt = 5000; 
+                    const posArray = new Float32Array(particlesCnt * 3);
+                    for(let i = 0; i < particlesCnt * 3; i++) { posArray[i] = (Math.random() - 0.5) * (Math.random() * 20); }
+                    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                    const particlesMaterial = new THREE.PointsMaterial({ size: 0.015, color: 0x7CFFCB, blending: THREE.AdditiveBlending });
+                    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                    scene.add(particlesMesh);
+                    camera.position.z = 5;
+                    let mouseX = 0, mouseY = 0;
+                    document.addEventListener('mousemove', (event) => { mouseX = (event.clientX / window.innerWidth) * 2 - 1; mouseY = -(event.clientY / window.innerHeight) * 2 + 1; });
+                    const clock = new THREE.Clock();
+                    const animate = () => {
+                        requestAnimationFrame(animate);
+                        const elapsedTime = clock.getElapsedTime();
+                        particlesMesh.rotation.y = elapsedTime * 0.05;
+                        particlesMesh.rotation.x = elapsedTime * 0.02;
+                        camera.position.x += (mouseX * 0.05 - camera.position.x) * 0.02;
+                        camera.position.y += (mouseY * 0.05 - camera.position.y) * 0.02;
+                        renderer.render(scene, camera);
+                    };
+                    animate();
+                    window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); });
+                } catch (e) {
+                    console.error("Erro ao iniciar o Three.js.", e);
+                    document.body.style.backgroundColor = 'var(--darker)';
+                }
+            })();
+
+            
+            // =================================
+            // 2. NAVEGAÇÃO (MENU E SCROLL)
+            // =================================
+            (function initNavigation() {
+                const hamburger = document.getElementById('hamburger');
+                const navLinks = document.getElementById('nav-links');
+                const navLinksList = navLinks.querySelectorAll('a');
+                const sections = document.querySelectorAll('section[id]');
+                hamburger.addEventListener('click', () => {
+                    const isExpanded = navLinks.classList.toggle('active');
+                    hamburger.querySelector('i').classList.toggle('fa-bars');
+                    hamburger.querySelector('i').classList.toggle('fa-times');
+                    hamburger.setAttribute('aria-expanded', isExpanded);
+                });
+                navLinksList.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navLinks.classList.contains('active')) {
+                            navLinks.classList.remove('active');
+                            hamburger.querySelector('i').classList.add('fa-bars');
+                            hamburger.querySelector('i').classList.remove('fa-times');
+                            hamburger.setAttribute('aria-expanded', false);
+                        }
+                        navLinksList.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    });
+                });
+                window.addEventListener('scroll', () => {
+                    let current = '';
+                    sections.forEach(section => {
+                        if (pageYOffset >= section.offsetTop - 100) { current = section.getAttribute('id'); }
+                    });
+                    navLinksList.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.href.includes(`#${current}`)) { link.classList.add('active'); }
+                    });
+                });
+            })();
+
+
+            // =================================
+            // 3. SISTEMA DE MODAL (COM MEMES)
+            // =================================
+            (function initModals() {
+                // ---- Banco de Dados de Conteúdo dos Modais (COM MEMES) ----
+                const modalData = {
+                    'selecao-natural': {
+                        title: 'Seleção Natural',
+                        content: `<p>É o processo onde organismos com características herdáveis que lhes conferem maior <strong>aptidão (fitness)</strong> - ou seja, maior capacidade de sobrevivência e reprodução - deixam mais descendentes que outros. Ao longo do tempo, essas características vantajosas tornam-se mais comuns na população.</p>
+                                  <p>Não confunda com <strong>Seleção Sexual</strong>, que é um "caso especial" de seleção natural focado no sucesso reprodutivo (ex: a cauda do pavão, que pode atrapalhar a sobrevivência, mas aumenta as chances de acasalamento).</p>
+                                  <div class="img-placeholder" role="img" aria-label="Espaço para foto das mariposas"><i class="fas fa-image"></i><span>Espaço para uma foto<br>(Ex: As mariposas <em>Biston betularia</em>)</span></div>`
+                    },
+                    'genetica-populacoes': {
+                        title: 'Genética de Populações',
+                        content: `<p>É o estudo matemático da evolução. Define evolução como <strong>a mudança na frequência dos alelos em uma população ao longo das gerações.</strong></p><p>O <strong>Equilíbrio de Hardy-Weinberg</strong> é um modelo nulo: ele descreve as condições em que uma população NÃO evoluiria. Ao comparar uma população real com este modelo, podemos provar que ela está evoluindo.</p>`
+                    },
+                    'mutacao-recombinacao': {
+                        title: 'Mutação e Variação',
+                        content: `<p>São os motores da variação genética.</p>
+                                  <ul><li><strong>Mutação:</strong> Uma mudança aleatória no DNA. É a <strong>fonte primária</strong> de toda a novidade genética (cria novos alelos).</li>
+                                  <li><strong>Duplicação Gênica:</strong> Um tipo de mutação onde um gene inteiro é duplicado. Isso é crucial, pois permite que uma cópia mantenha a função original, enquanto a outra cópia fica "livre" para evoluir uma função totalmente nova.</li></ul>
+                                  <img src="https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+O+'bug'+que+vira+'feature'" alt="Meme sobre mutação aleatória" >
+                                  `
+                    },
+                    'fluxo-genico-deriva': {
+                        title: 'Fluxo Gênico e Deriva Genética',
+                        content: `<p>São mecanismos não-adaptativos (aleatórios) que mudam as frequências alélicas.</p>
+                                  <ul><li><strong>Fluxo Gênico (Migração):</strong> Quando indivíduos se movem de uma população para outra, eles transferem alelos.</li>
+                                  <li><strong>Deriva Genética:</strong> Mudança aleatória nas frequências alélicas devido ao acaso. É mais forte em populações pequenas.</li></ul>`
+                    },
+                    'origem-especies': { title: '1859 - A Origem das Espécies', content: '<p>A obra de Darwin introduziu a seleção natural, mas tinha uma lacuna: ele não sabia explicar <em>como</em> as características eram herdadas. Ele acreditava incorretamente na "herança por mistura", que eliminaria a variação.</p>' },
+                    'redescoberta-mendel': { title: '1900 - Redescoberta de Mendel', content: '<p>O trabalho de Gregor Mendel mostrou que a herança é "particulada" (genes), não uma mistura. Isso resolveu a principal lacuna de Darwin, mostrando como a variação é preservada.</p>' },
+                    'sintese-moderna': { title: '1930-1940 - A Síntese Moderna', content: '<p>O nascimento oficial do Neodarwinismo. Cientistas como Ronald Fisher, J.B.S. Haldane e Sewall Wright usaram a matemática para fundir a genética de populações de Mendel com a seleção natural de Darwin.</p>' },
+                    'estrutura-dna': { title: '1953 - A Estrutura do DNA', content: '<p>A descoberta da dupla hélice por Watson e Crick (com contribuições de Rosalind Franklin) forneceu a base molecular para a herança e a mutação. Entendemos o que é um gene e como ele muda.</p>' },
+                    'evo-devo-timeline': { title: 'Anos 1980 - Evo-Devo', content: '<p>A Biologia Evolutiva do Desenvolvimento surge, focando em como mudanças em um pequeno conjunto de genes reguladores (genes Hox) podem causar grandes mudanças na forma corporal, explicando a macroevolução.</p>' },
+                    'crispr-timeline': { title: 'Anos 2010 - Era CRISPR', content: '<p>A popularização da edição de genes CRISPR-Cas9 permite testar hipóteses evolutivas diretamente no DNA, como recriar mutações ancestrais para ver seu efeito.</p>' },
+                    'registro-fossil': { title: 'Registro Fóssil', content: `<p>Fósseis mostram uma sucessão de formas de vida. <strong>Fósseis de Transição</strong>, como o <em>Archaeopteryx</em> e o <em>Tiktaalik</em>, são evidências poderosas da evolução.</p><div class="img-placeholder" role="img" aria-label="Espaço para foto de fóssil"><i class="fas fa-image"></i><span>Espaço para uma foto<br>(Ex: Fóssil do Archaeopteryx)</span></div>` },
+                    'evidencias-moleculares': { title: 'Evidências Moleculares', content: `<p>Todos os seres vivos (de bactérias a humanos) usam o mesmo código genético (DNA, RNA), o que aponta para um ancestral comum universal.</p> <p>Humanos e chimpanzés compartilham cerca de 98.8% do seu DNA.</p>` },
+                    'observacoes-diretas': { title: 'Observações Diretas', content: `<p>Podemos observar a evolução acontecendo em tempo real:</p><ul><li><strong>Resistência a Antibióticos:</strong> Seleção natural em ação.</li><li><strong>Tentilhões de Darwin:</strong> Observações de mudanças nos bicos em resposta a secas.</li></ul>` },
+                    'evo-devo': {
+                        title: 'Evo-Devo (Biologia Evolutiva do Desenvolvimento)',
+                        content: `<p>Este campo foca em como a evolução ocorre através de mudanças nos programas de desenvolvimento embrionário.</p><p>A Evo-Devo mostra que alterar <em>quando</em>, <em>onde</em> e <em>por quanto tempo</em> um gene "mestre" (como um gene Hox) é ativado pode criar mudanças drásticas na forma corporal.</p><div class="img-placeholder" role="img" aria-label="Espaço para diagrama Evo-Devo"><i class="fas fa-image"></i><span>Espaço para um diagrama<br>(Ex: Comparação de embriões)</span></div>`
+                    },
+                    'crispr': {
+                        title: 'Edição Genética (CRISPR)',
+                        content: `<p>CRISPR-Cas9 é uma tecnologia que funciona como uma "tesoura molecular", permitindo aos cientistas editar o DNA de organismos vivos com precisão.</p><p>Para a biologia evolutiva, isso permite <strong>testar hipóteses</strong>: podemos pegar uma mutação que acreditamos ter causado uma adaptação, inseri-la em um organismo de laboratório e ver se o efeito se repete.</p>`
+                    },
+                    'medicina-evolutiva': {
+                        title: 'Medicina Evolutiva',
+                        content: `<p>Este campo pergunta: "Por que adoecemos?" usando uma lente evolutiva.</p><ul><li><strong>Resistência a Antibióticos:</strong> A evolução em ação nos hospitais.</li><li><strong>"Mismatch" (Incompatibilidade):</strong> Doenças modernas (diabetes, obesidade) causadas pela incompatibilidade entre nossos corpos e o ambiente moderno.</li><li><strong>Respostas Adaptativas:</strong> A febre não é a doença, mas sim uma defesa adaptativa do corpo para combater infecções.</li></ul>`
+                    },
+                    // --- MODAIS DE DESAFIOS (COM MEMES) ---
+                    'teoria': {
+                        title: '"É só uma teoria"',
+                        content: `<p>No senso comum, "teoria" significa "palpite". Em ciência, uma <strong>Teoria Científica</strong> é uma explicação abrangente e bem fundamentada, testada e corroborada repetidamente.</p><p>A evolução (o "fato" de que as espécies mudam) é observada. A Teoria da Evolução por Seleção Natural é a explicação de *como* isso acontece.</p>
+                                  <img src="https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+Dr.+Evil+fazendo+'aspas'+para+'teoria'" alt="Meme sobre a palavra teoria" >
+                                  `
+                    },
+                    'objetivo': {
+                        title: '"A evolução tem um objetivo"',
+                        content: `<p>Isso é chamado de pensamento <strong>teleológico</strong>. A evolução não tem um objetivo. Ela é um processo "cego" e mecânico, resultado da sobrevivência no ambiente *atual*.</p><p>Humanos não são o "ápice" da evolução; somos apenas um galho em um arbusto imensamente ramificado.</p>
+                                  <img src="https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+John+Travolta+Confuso+Procurando+o+'Objetivo'" alt="Meme sobre a falta de objetivo na evolução" >
+                                  `
+                    },
+                    'elo-perdido': {
+                        title: '"Onde está o Elo Perdido?"',
+                        content: `<p>Essa ideia vem de uma visão incorreta da evolução como uma "corrente" linear. A evolução é, na verdade, um <strong>"arbusto" ramificado</strong>.</p><p>Humanos e chimpanzés são "primos"; ambos evoluíram de um <strong>ancestral comum</strong>. Nós não procuramos por um "elo perdido" ligando os dois, mas sim por fósseis desse ancestral comum e seus muitos parentes.</p>
+                                  <img src="https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+'Não+é+uma+escada,+é+um+arbusto!'" alt="Meme sobre a árvore da vida ser um arbusto" >
+                                  `
+                    }
+                };
+                
+                const modalOverlay = document.getElementById('modal');
+                const modalTitle = document.getElementById('modal-title');
+                const modalBody = document.getElementById('modal-body');
+                const closeModalBtn = document.getElementById('close-modal');
+                const modalContent = document.querySelector('.modal-content');
+                const modalTriggers = document.querySelectorAll('[data-modal]');
+                let lastFocusedElement; 
+
+                function openModal(modalId) {
+                    const data = modalData[modalId];
+                    if (data) {
+                        modalTitle.innerText = data.title;
+                        modalBody.innerHTML = data.content;
+                        modalOverlay.classList.add('active');
+                        lastFocusedElement = document.activeElement;
+                        modalContent.focus();
+                    }
+                }
+                function closeModal() {
+                    modalOverlay.classList.remove('active');
+                    if (lastFocusedElement) { lastFocusedElement.focus(); }
+                }
+                modalTriggers.forEach(trigger => { trigger.addEventListener('click', () => { openModal(trigger.dataset.modal); }); });
+                closeModalBtn.addEventListener('click', closeModal);
+                modalOverlay.addEventListener('click', (event) => { if (event.target === modalOverlay) { closeModal(); } });
+                window.addEventListener('keydown', (event) => { if (event.key === 'Escape' && modalOverlay.classList.contains('active')) { closeModal(); } });
+            })();
+
+
+            // =================================
+            // 4. SISTEMA DE ABAS (TABS)
+            // =================================
+            (function initTabs() {
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const tabContents = document.querySelectorAll('.tab-content');
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        document.getElementById(button.dataset.tab).classList.add('active');
+                    });
+                });
+            })();
+            
+            // =================================
+            // 5. FILTRO DO GLOSSÁRIO
+            // =================================
+            (function initGlossary() {
+                const glossarySearch = document.getElementById('glossary-search');
+                const glossaryList = document.getElementById('glossary-list');
+                const glossaryItems = Array.from(glossaryList.getElementsByTagName('li')); 
+                const originalItemsHTML = glossaryItems.map(li => li.innerHTML);
+                glossarySearch.addEventListener('keyup', (e) => {
+                    const filter = e.target.value.toLowerCase();
+                    glossaryItems.forEach((li, index) => {
+                        const itemText = li.textContent.toLowerCase();
+                        const originalHTML = originalItemsHTML[index];
+                        if (itemText.includes(filter)) {
+                            li.style.display = "";
+                            if (filter) {
+                                const regex = new RegExp(`(${e.target.value})`, 'gi');
+                                li.innerHTML = originalHTML.replace(regex, '<span class="highlight">$1</span>');
+                            } else {
+                                li.innerHTML = originalHTML;
+                            }
+                        } else {
+                            li.style.display = "none";
+                        }
+                    });
+                });
+            })();
+
+            // =================================
+            // 6. O QUIZ (JOGO) - COM MEMES
+            // =================================
+            (function initQuiz() {
+                // URLs dos seus memes (substitua estes placeholders)
+                const memeUrls = {
+                    perfect: "https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+Stonks+com+a+foto+de+Darwin",
+                    good: "https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+Obama+'Not+Bad'",
+                    bad: "https://via.placeholder.com/600x300/05141f/7CFFCB?text=Meme:+Sad+Cat+Lendo+Livro"
+                };
+
+                const quizData = [
+                    { question: "Qual destes NÃO é um pilar do Neodarwinismo?", options: ["Seleção Natural", "Genética de Populações", "Herança de caracteres adquiridos", "Mutação e Recombinação"], answer: "Herança de caracteres adquiridos", feedback: "Correto! A herança de caracteres adquiridos era a ideia de Lamarck." },
+                    { question: "Qual é a fonte PRIMÁRIA de toda variação genética?", options: ["Seleção Natural", "Mutação", "Recombinação", "Deriva Genética"], answer: "Mutação", feedback: "Correto! A mutação cria novos alelos." },
+                    { question: "Como o Neodarwinismo define 'evolução'?", options: ["O indivíduo mais forte sobrevive", "Mudança nas frequências alélicas da população", "Organismos se adaptando ao ambiente por esforço", "O surgimento de novas espécies"], answer: "Mudança nas frequências alélicas da população", feedback: "Exato! A evolução é medida em nível populacional." },
+                    { question: "O que é 'Fluxo Gênico'?", options: ["Um processo adaptativo", "Mudanças aleatórias (acaso)", "A migração de alelos entre populações", "A criação de novos genes"], answer: "A migração de alelos entre populações", feedback: "Isso aí! É o efeito da migração." },
+                    { question: "O campo que estuda como mudanças em genes de desenvolvimento afetam a forma corporal é chamado de:", options: ["Genética de Populações", "Medicina Evolutiva", "Evo-Devo", "Paleontologia"], answer: "Evo-Devo", feedback: "Perfeito! Evo-Devo é a resposta." },
+                    { question: "A ideia de que a evolução não tem um objetivo final é chamada de:", options: ["Adaptativa", "Teleológica", "Não-teleológica", "Genética"], answer: "Não-teleológica", feedback: "Correto! Teleologia é a ideia (errada) de que a evolução tem um propósito." }
+                ];
+
+                const startScreen = document.getElementById('quiz-start-screen');
+                const gameScreen = document.getElementById('quiz-game-screen');
+                const resultsScreen = document.getElementById('quiz-results-screen');
+                const startBtn = document.getElementById('quiz-start-btn');
+                const restartBtn = document.getElementById('quiz-restart-btn');
+                const nextBtn = document.getElementById('quiz-next-btn');
+                const questionEl = document.getElementById('quiz-question');
+                const optionsEl = document.getElementById('quiz-options');
+                const feedbackEl = document.getElementById('quiz-feedback');
+                const scoreEl = document.getElementById('quiz-score');
+                const finalMessageEl = document.getElementById('quiz-final-message');
+                const memeImg = document.getElementById('quiz-meme-img'); // MUDANÇA: Pegando a <img>
+                let currentQuestionIndex = 0;
+                let score = 0;
+                let answerSelected = false;
+
+                startBtn.addEventListener('click', startGame);
+                restartBtn.addEventListener('click', startGame);
+                nextBtn.addEventListener('click', nextQuestion);
+
+                function startGame() {
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    startScreen.style.display = 'none';
+                    resultsScreen.style.display = 'none';
+                    memeImg.style.display = 'none'; // MUDANÇA: Escondendo a <img>
+                    gameScreen.style.display = 'block';
+                    nextBtn.style.display = 'none';
+                    loadQuestion();
+                }
+
+                function loadQuestion() {
+                    answerSelected = false;
+                    feedbackEl.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                    const currentQuestion = quizData[currentQuestionIndex];
+                    questionEl.innerText = currentQuestion.question;
+                    optionsEl.innerHTML = ''; 
+                    const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+                    shuffledOptions.forEach(optionText => {
+                        const option = document.createElement('div');
+                        option.classList.add('quiz-option');
+                        option.innerText = optionText;
+                        option.addEventListener('click', () => selectOption(option, optionText, currentQuestion));
+                        optionsEl.appendChild(option);
+                    });
+                }
+
+                function selectOption(selectedOptionEl, selectedAnswer, currentQuestion) {
+                    if(answerSelected) return; 
+                    answerSelected = true;
+                    const correctAnswer = currentQuestion.answer;
+                    Array.from(optionsEl.children).forEach(opt => opt.classList.add('disabled'));
+                    if (selectedAnswer === correctAnswer) {
+                        score++;
+                        selectedOptionEl.classList.add('correct');
+                        feedbackEl.innerText = currentQuestion.feedback;
+                        feedbackEl.className = 'correct';
+                    } else {
+                        selectedOptionEl.classList.add('incorrect');
+                        feedbackEl.innerText = "Incorreto. A resposta correta era: " + correctAnswer;
+                        feedbackEl.className = 'incorrect';
+                        Array.from(optionsEl.children).forEach(opt => {
+                            if (opt.innerText === correctAnswer) { opt.classList.add('correct'); }
+                        });
+                    }
+                    feedbackEl.style.display = 'block';
+                    nextBtn.style.display = 'inline-block';
+                }
+
+                function nextQuestion() {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < quizData.length) {
+                        loadQuestion();
+                    } else {
+                        showResults();
+                    }
+                }
+
+                function showResults() {
+                    gameScreen.style.display = 'none';
+                    resultsScreen.style.display = 'block';
+                    scoreEl.innerText = `Você acertou ${score} de ${quizData.length} perguntas.`;
+                    
+                    let message = "";
+                    
+                    // MUDANÇA: Lógica dos memes
+                    if (score === quizData.length) {
+                        message = "Perfeito! Você é um mestre da evolução!";
+                        memeImg.src = memeUrls.perfect;
+                        memeImg.alt = "Meme de comemoração: 'Evolução Stonks'";
+                    } else if (score >= quizData.length * 0.7) {
+                        message = "Ótimo trabalho! Você realmente entendeu os conceitos.";
+                        memeImg.src = memeUrls.good;
+                        memeImg.alt = "Meme de aprovação: 'Not Bad'";
+                    } else {
+                        message = "Continue estudando! A evolução é um processo contínuo.";
+                        memeImg.src = memeUrls.bad;
+                        memeImg.alt = "Meme de 'Tente de novo': Gato triste estudando";
+                    }
+                    finalMessageEl.innerText = message;
+                    memeImg.style.display = 'block'; // Mostra a imagem
+                }
+            })();
+
+            // =================================
+            // 7. ACESSIBILIDADE PROFISSIONAL
+            // =================================
+            (function initAccessibility() {
+                const focusableItems = document.querySelectorAll('.card, .timeline-content');
+                focusableItems.forEach(item => {
+                    item.setAttribute('tabindex', '0'); 
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') { e.preventDefault(); item.click(); }
+                    });
+                });
+            })();
+
+            // =================================
+            // 8. ANIMAÇÕES DE SCROLL (FADE-IN)
+            // =================================
+            (function initScrollAnimations() {
+                const fadeInElements = document.querySelectorAll('.fade-in');
+                const observerOptions = { root: null, threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target); 
+                        }
+                    });
+                }, observerOptions);
+                fadeInElements.forEach(el => observer.observe(el));
+            })();
+
+        });
+    </script>
+</body>
+</html>
